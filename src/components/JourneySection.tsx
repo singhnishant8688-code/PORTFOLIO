@@ -12,13 +12,8 @@ export function JourneySection() {
     <section id="journey" className="relative border-t border-white/[0.06] bg-[#08080a] py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div>
-          <CanvasBlock delayMs={60} cursor="type" label="TAG // THE JOURNEY">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-red-500">
-              // THE JOURNEY
-            </p>
-          </CanvasBlock>
           <CanvasBlock delayMs={220} cursor="nishant" label="H2 // KEEP BUILDING">
-            <h2 className="font-display mt-3 text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
+            <h2 className="font-display text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
               KEEP BUILDING. <span className="text-red-600">KEEP SHIPPING.</span>
             </h2>
           </CanvasBlock>

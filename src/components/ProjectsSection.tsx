@@ -16,13 +16,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <CanvasBlock delayMs={60} cursor="type" label="TAG // FEATURED WORK">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-red-500">
-                // FEATURED PROJECT
-              </p>
-            </CanvasBlock>
             <CanvasBlock delayMs={220} cursor="nishant" label="H2 // MY WORK">
-              <h2 className="font-display mt-3 text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
+              <h2 className="font-display text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
                 WORK THAT <span className="text-red-600">SPEAKS.</span>
               </h2>
             </CanvasBlock>
@@ -105,10 +100,22 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                         </span>
                       ))}
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-500">
-                      <Layers className="h-3.5 w-3.5" />
-                      <span>View Details</span>
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 rounded-full bg-red-600 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-red-500"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-400 transition-colors group-hover:text-white">
+                        <Layers className="h-3.5 w-3.5" />
+                        <span>Details</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </CanvasBlock>

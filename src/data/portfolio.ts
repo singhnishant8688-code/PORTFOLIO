@@ -64,19 +64,19 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
-      id: 'personal-portfolio',
+      id: 'kashi-trip-travels',
       index: '01',
-      title: 'PERSONAL PORTFOLIO',
+      title: 'KASHITRIPTRAVELS',
       category: 'Frontend',
-      tagline: 'Responsive Frontend Web Experience.',
+      tagline: 'Taxi Service & Spiritual Tour Booking Platform.',
       description:
-        'My featured web development project—crafted with clean layout structure, dark editorial styling, interactive animations, and responsive design.',
+        'A responsive travel and cab booking web app for Varanasi, Ayodhya, Prayagraj & Sarnath—featuring AC cab selection, boat & hotel bookings, interactive side drawer, fare calculator modal, and WhatsApp booking flow.',
       year: '2026',
       focus: 'Frontend Web Development',
       role: 'Frontend Developer',
-      highlights: ['Clean Responsive Layout', 'Interactive UI', 'HTML · CSS · JavaScript'],
+      highlights: ['Cab & Tour Booking UI', 'Interactive Modals & Drawer', 'WhatsApp Fare Flow'],
       stack: ['HTML', 'CSS', 'JavaScript'],
-      liveUrl: '#contact',
+      liveUrl: 'https://kashitourandtrip.vercel.app/',
       theme: 'crimson-saas',
     },
   ] as Project[],

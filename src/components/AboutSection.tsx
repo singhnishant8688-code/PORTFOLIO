@@ -14,13 +14,8 @@ export function AboutSection() {
         {/* Top Row: Giant Headline + Intro Copy */}
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <CanvasBlock delayMs={60} cursor="type" label="TAG // ABOUT">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-red-500">
-                // ABOUT &amp; SKILLS
-              </p>
-            </CanvasBlock>
             <CanvasBlock delayMs={200} cursor="nishant" label="H2 // ABOUT ME">
-              <h2 className="font-display mt-3 text-5xl leading-[0.92] tracking-wide text-white sm:text-6xl lg:text-7xl">
+              <h2 className="font-display text-5xl leading-[0.92] tracking-wide text-white sm:text-6xl lg:text-7xl">
                 MORE THAN CODE.
                 <br />
                 <span className="text-red-600">LEARNING &amp; BUILDING.</span>

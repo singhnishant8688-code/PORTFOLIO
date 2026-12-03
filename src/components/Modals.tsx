@@ -96,17 +96,27 @@ export function ProjectModal({ project, onClose, onBookSimilar }: ProjectModalPr
                   ))}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onBookSimilar();
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-red-500"
-                >
-                  <span>Get In Touch</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-red-500"
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onBookSimilar();
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-zinc-300 transition-colors hover:text-white"
+                  >
+                    <span>Contact</span>
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>

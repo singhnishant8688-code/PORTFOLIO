@@ -24,14 +24,8 @@ export function ContactFooter({ onOpenContactModal }: ContactFooterProps) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Column: Headline + Copy + CTAs placed one by one */}
           <div className="lg:col-span-5">
-            <CanvasBlock delayMs={60} cursor="type" label="TAG // CONTACT">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-red-500">
-                // GET IN TOUCH
-              </p>
-            </CanvasBlock>
-
             <CanvasBlock delayMs={200} cursor="nishant" label="H2 // LET'S BUILD">
-              <h2 className="font-display mt-3 text-5xl leading-[0.9] tracking-wide text-white sm:text-6xl lg:text-7xl">
+              <h2 className="font-display text-5xl leading-[0.9] tracking-wide text-white sm:text-6xl lg:text-7xl">
                 LET&apos;S BUILD
                 <br />
                 <span className="text-red-600">TOGETHER.</span>

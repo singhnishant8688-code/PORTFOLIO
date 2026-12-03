@@ -10,13 +10,7 @@ export function WireframeToLive() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:px-10">
         {/* Left Stacked Words + Controls generated one by one */}
         <div className="lg:col-span-5">
-          <CanvasBlock delayMs={60} cursor="type" label="TAG // PROCESS">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-red-500">
-              // HOW I BUILD
-            </p>
-          </CanvasBlock>
-
-          <div className="mt-3 font-display text-5xl leading-[0.9] tracking-wide text-white sm:text-6xl lg:text-7xl">
+          <div className="font-display text-5xl leading-[0.9] tracking-wide text-white sm:text-6xl lg:text-7xl">
             <CanvasBlock delayMs={200} cursor="layout" label="LINE 01 // FROM">
               <div>FROM</div>
             </CanvasBlock>
@@ -90,9 +84,6 @@ export function WireframeToLive() {
                 <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
                 <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
                 <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-              </div>
-              <div className="rounded-md border border-white/10 bg-black/40 px-3 py-1 font-mono text-[10px] text-zinc-400">
-                {mode === 'live' ? 'index.html // live-preview' : 'blueprint://wireframe'}
               </div>
               <span className="font-mono text-[10px] uppercase tracking-wider text-red-500">
                 {mode === 'live' ? '● LIVE' : '◌ GRID'}
