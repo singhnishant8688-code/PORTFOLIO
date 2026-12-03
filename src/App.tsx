@@ -16,7 +16,7 @@ export function App() {
 
   return (
     <CanvasDirectorProvider>
-      <div className="min-h-screen bg-[#08080a] text-zinc-100">
+      <div className="min-h-[100dvh] overflow-x-clip bg-[#08080a] text-zinc-100">
         <Navbar onOpenContactModal={() => setContactModalOpen(true)} />
 
         <main>

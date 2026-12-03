@@ -8,7 +8,7 @@ export function Hero() {
   const { brand } = PORTFOLIO_DATA;
 
   return (
-    <section className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-[#08080a] pt-20 pb-6 sm:pt-24 sm:pb-8">
+    <section className="relative flex min-h-[100dvh] flex-col justify-between overflow-x-clip bg-[#08080a] pt-20 pb-6 sm:pt-24 sm:pb-8">
       {/* Subtle blueprint grid & duotone ambient lighting */}
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-50" />
       <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:64px_64px]" />
@@ -123,7 +123,7 @@ export function Hero() {
             >
               <h1
                 aria-hidden="true"
-                className="font-display w-full select-none whitespace-nowrap text-center text-[17.5vw] leading-[0.82] tracking-[0.02em] text-red-600/90"
+                className="font-display w-full select-none whitespace-nowrap text-center text-[14.5vw] leading-[0.82] tracking-[0.02em] text-red-600/90 sm:text-[15vw]"
               >
                 PORTFOLIO
               </h1>
