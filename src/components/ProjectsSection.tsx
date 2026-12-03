@@ -11,13 +11,13 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const project = PORTFOLIO_DATA.projects[0];
 
   return (
-    <section id="work" className="relative border-t border-white/[0.06] bg-[#08080a] py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="work" className="relative overflow-x-clip border-t border-white/[0.06] bg-[#08080a] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
           <div>
             <CanvasBlock delayMs={220} cursor="nishant" label="H2 // MY WORK">
-              <h2 className="font-display text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
+              <h2 className="font-display text-4xl tracking-wide text-white sm:text-6xl lg:text-7xl">
                 WORK THAT <span className="text-red-600">SPEAKS.</span>
               </h2>
             </CanvasBlock>
@@ -45,7 +45,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 offset={{ xRatio: 0.5, yRatio: 0.45 }}
                 className="lg:col-span-7"
               >
-                <div className="relative aspect-[16/10] h-full w-full overflow-hidden border-b border-white/[0.08] lg:border-b-0 lg:border-r">
+                <div className="relative min-h-[250px] h-full w-full overflow-hidden border-b border-white/[0.08] sm:aspect-[16/10] lg:border-b-0 lg:border-r">
                   <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
                     <ProjectMockup project={project} />
                   </div>
@@ -63,7 +63,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 offset={{ xRatio: 0.42, yRatio: 0.5 }}
                 className="flex flex-col justify-between lg:col-span-5"
               >
-                <div className="flex h-full flex-col justify-between p-7 sm:p-9">
+                <div className="flex h-full flex-col justify-between p-5 sm:p-7 lg:p-9">
                   <div>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
@@ -126,15 +126,17 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
       {/* Infinite Skills / Focus Marquee */}
       <CanvasBlock delayMs={860} cursor="layout" label="STRIP // SKILLS MARQUEE">
-        <div className="mt-20 overflow-hidden border-y border-white/[0.07] bg-[#0c0c10] py-6">
-          <div className="animate-marquee items-center gap-12">
+        <div className="mt-14 overflow-hidden border-y border-white/[0.07] bg-[#0c0c10] py-4 sm:mt-20 sm:py-6">
+          <div className="animate-marquee items-center gap-8 sm:gap-12">
             {[...PORTFOLIO_DATA.techPlatforms, ...PORTFOLIO_DATA.techPlatforms].map((item, idx) => (
               <div
                 key={`${item}-${idx}`}
-                className="flex items-center gap-3 text-zinc-500 transition-colors hover:text-white"
+                className="flex items-center gap-2.5 text-zinc-500 transition-colors hover:text-white sm:gap-3"
               >
-                <span className="h-2 w-2 rounded-full bg-red-600/80" />
-                <span className="font-display text-2xl uppercase tracking-wider">{item}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-red-600/80 sm:h-2 sm:w-2" />
+                <span className="font-display text-lg uppercase tracking-wider sm:text-2xl">
+                  {item}
+                </span>
               </div>
             ))}
           </div>

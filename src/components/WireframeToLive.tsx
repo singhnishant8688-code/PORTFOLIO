@@ -6,11 +6,11 @@ export function WireframeToLive() {
   const [mode, setMode] = useState<'live' | 'wireframe'>('live');
 
   return (
-    <section id="process" className="relative bg-[#08080a] py-24 lg:py-32">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:px-10">
+    <section id="process" className="relative overflow-x-clip bg-[#08080a] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:px-10">
         {/* Left Stacked Words + Controls generated one by one */}
         <div className="lg:col-span-5">
-          <div className="font-display text-5xl leading-[0.9] tracking-wide text-white sm:text-6xl lg:text-7xl">
+          <div className="font-display text-4xl leading-[0.9] tracking-wide text-white sm:text-6xl lg:text-7xl">
             <CanvasBlock delayMs={200} cursor="layout" label="LINE 01 // FROM">
               <div>FROM</div>
             </CanvasBlock>
@@ -91,7 +91,7 @@ export function WireframeToLive() {
             </div>
 
             {mode === 'live' ? (
-              <div className="relative overflow-hidden bg-[#0a0a0d] p-6 sm:p-10">
+              <div className="relative overflow-hidden bg-[#0a0a0d] p-5 sm:p-10">
                 <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-red-600/25 blur-[90px]" />
                 <div className="pointer-events-none absolute bottom-0 left-1/3 h-48 w-48 rounded-full bg-sky-500/15 blur-[80px]" />
 
@@ -142,7 +142,7 @@ export function WireframeToLive() {
                 </div>
               </div>
             ) : (
-              <div className="relative bg-[#0c0c10] p-6 sm:p-10 [background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:24px_24px]">
+              <div className="relative bg-[#0c0c10] p-5 sm:p-10 [background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:24px_24px]">
                 <div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-12">
                   <div className="space-y-4 sm:col-span-7">
                     <div className="inline-block border border-dashed border-zinc-500 px-3 py-1 font-mono text-[10px] uppercase text-zinc-400">

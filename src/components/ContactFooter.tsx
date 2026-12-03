@@ -19,13 +19,13 @@ export function ContactFooter({ onOpenContactModal }: ContactFooterProps) {
   };
 
   return (
-    <footer id="contact" className="relative border-t border-white/[0.06] bg-[#08080a] pt-24 pb-12">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+    <footer id="contact" className="relative overflow-x-clip border-t border-white/[0.06] bg-[#08080a] pt-16 pb-10 sm:pt-24 sm:pb-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12">
           {/* Left Column: Headline + Copy + CTAs placed one by one */}
           <div className="lg:col-span-5">
             <CanvasBlock delayMs={200} cursor="nishant" label="H2 // LET'S BUILD">
-              <h2 className="font-display text-5xl leading-[0.9] tracking-wide text-white sm:text-6xl lg:text-7xl">
+              <h2 className="font-display text-4xl leading-[0.9] tracking-wide text-white sm:text-6xl lg:text-7xl">
                 LET&apos;S BUILD
                 <br />
                 <span className="text-red-600">TOGETHER.</span>
@@ -87,7 +87,7 @@ export function ContactFooter({ onOpenContactModal }: ContactFooterProps) {
                     href={social.href}
                     target={social.href.startsWith('http') ? '_blank' : undefined}
                     rel={social.href.startsWith('http') ? 'noreferrer' : undefined}
-                    className="flex flex-1 items-center gap-3.5"
+                    className="flex min-w-0 flex-1 items-center gap-3.5"
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-600 text-white">
                       {social.label === 'LinkedIn' ? (
@@ -98,11 +98,11 @@ export function ContactFooter({ onOpenContactModal }: ContactFooterProps) {
                         <Mail className="h-3.5 w-3.5" />
                       )}
                     </span>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
                         {social.label}
                       </div>
-                      <div className="text-sm font-medium text-zinc-200 transition-colors group-hover:text-white">
+                      <div className="truncate text-sm font-medium text-zinc-200 transition-colors group-hover:text-white">
                         {social.value}
                       </div>
                     </div>

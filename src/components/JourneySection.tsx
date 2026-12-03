@@ -9,18 +9,18 @@ export function JourneySection() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
 
   return (
-    <section id="journey" className="relative border-t border-white/[0.06] bg-[#08080a] py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="journey" className="relative overflow-x-clip border-t border-white/[0.06] bg-[#08080a] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div>
           <CanvasBlock delayMs={220} cursor="nishant" label="H2 // KEEP BUILDING">
-            <h2 className="font-display text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
+            <h2 className="font-display text-4xl tracking-wide text-white sm:text-6xl lg:text-7xl">
               KEEP BUILDING. <span className="text-red-600">KEEP SHIPPING.</span>
             </h2>
           </CanvasBlock>
         </div>
 
         {/* Interactive Timeline Rows placed sequentially */}
-        <div className="mt-14 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <div className="mt-10 divide-y divide-white/[0.08] border-y border-white/[0.08] sm:mt-14">
           {PORTFOLIO_DATA.journey.map((item, idx) => {
             const isOpen = expandedIndex === idx;
             return (
@@ -36,8 +36,17 @@ export function JourneySection() {
                     onClick={() => setExpandedIndex(isOpen ? null : idx)}
                     className="grid w-full grid-cols-1 items-start gap-4 py-7 text-left transition-colors hover:bg-white/[0.015] md:grid-cols-12 md:items-center md:px-3"
                   >
-                    <div className="font-mono text-xs font-semibold tracking-widest text-red-500 md:col-span-3">
-                      {item.period}
+                    <div className="flex items-center justify-between md:col-span-3">
+                      <span className="font-mono text-xs font-semibold tracking-widest text-red-500">
+                        {item.period}
+                      </span>
+                      <span
+                        className={`flex h-7 w-7 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-transform duration-300 md:hidden ${
+                          isOpen ? 'rotate-180 border-red-600 bg-red-600 text-white' : ''
+                        }`}
+                      >
+                        <ChevronDown className="h-3.5 w-3.5" />
+                      </span>
                     </div>
 
                     <div className="md:col-span-8">

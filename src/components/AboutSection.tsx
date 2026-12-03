@@ -9,13 +9,13 @@ export function AboutSection() {
   const { skillGroups, processSteps, brand } = PORTFOLIO_DATA;
 
   return (
-    <section id="about" className="relative border-t border-white/[0.06] bg-[#08080a] py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="about" className="relative overflow-x-clip border-t border-white/[0.06] bg-[#08080a] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Top Row: Giant Headline + Intro Copy */}
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-end gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <CanvasBlock delayMs={200} cursor="nishant" label="H2 // ABOUT ME">
-              <h2 className="font-display text-5xl leading-[0.92] tracking-wide text-white sm:text-6xl lg:text-7xl">
+              <h2 className="font-display text-4xl leading-[0.92] tracking-wide text-white sm:text-6xl lg:text-7xl">
                 MORE THAN CODE.
                 <br />
                 <span className="text-red-600">LEARNING &amp; BUILDING.</span>
@@ -33,9 +33,9 @@ export function AboutSection() {
         </div>
 
         {/* 3-Column Bento Grid */}
-        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 sm:gap-6 lg:grid-cols-12">
           {/* Left Column: Skills */}
-          <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#101014] p-7 lg:col-span-4">
+          <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#101014] p-5 sm:p-7 lg:col-span-4">
             <div>
               <CanvasBlock delayMs={460} cursor="code" label="CARD // SKILLS">
                 <div className="flex items-center justify-between">
@@ -77,7 +77,7 @@ export function AboutSection() {
           </div>
 
           {/* Middle Column: Numbered Red Square Badges 01-04 */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#101014] p-7 lg:col-span-4">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#101014] p-5 sm:p-7 lg:col-span-4">
             <CanvasBlock delayMs={660} cursor="layout" label="CARD // WORKFLOW">
               <h3 className="font-display text-xl tracking-wider text-white">
                 LEARNING &amp; BUILD FLOW
@@ -113,7 +113,7 @@ export function AboutSection() {
           {/* Right Column: Crimson Statement Card + Core Focus */}
           <div className="flex flex-col gap-6 lg:col-span-4">
             <CanvasBlock delayMs={960} cursor="nishant" label="CARD // MINDSET" className="flex-1">
-              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-red-600 via-red-600 to-red-800 p-7 text-white shadow-[0_20px_60px_rgba(220,38,38,0.3)]">
+              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-red-600 via-red-600 to-red-800 p-5 text-white shadow-[0_20px_60px_rgba(220,38,38,0.3)] sm:p-7">
                 <div className="pointer-events-none absolute -right-10 -bottom-10 h-44 w-44 rounded-full bg-black/20 blur-2xl" />
                 <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-red-100/80">
                   Mindset
@@ -140,18 +140,18 @@ export function AboutSection() {
                   Turning curiosity in web development and data science into real, hands-on skills.
                 </p>
                 <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] py-2">
-                    <div className="font-display text-lg text-white">HTML/CSS/JS</div>
+                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-1 py-2">
+                    <div className="font-display text-sm text-white sm:text-lg">HTML/CSS/JS</div>
                     <div className="text-[9px] uppercase tracking-wider text-zinc-500">Frontend</div>
                   </div>
-                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] py-2">
-                    <div className="font-display text-lg text-red-500">REACT</div>
+                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-1 py-2">
+                    <div className="font-display text-sm text-red-500 sm:text-lg">REACT</div>
                     <div className="text-[9px] uppercase tracking-wider text-zinc-500">
                       Learning
                     </div>
                   </div>
-                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] py-2">
-                    <div className="font-display text-lg text-white">PYTHON</div>
+                  <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-1 py-2">
+                    <div className="font-display text-sm text-white sm:text-lg">PYTHON</div>
                     <div className="text-[9px] uppercase tracking-wider text-zinc-500">
                       Learning
                     </div>

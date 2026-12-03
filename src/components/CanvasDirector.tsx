@@ -107,7 +107,8 @@ export function CanvasDirectorProvider({ children }: { children: ReactNode }) {
 
       const xRatio = offset.xRatio ?? 0.45;
       const yRatio = offset.yRatio ?? 0.42;
-      const x = Math.max(20, Math.min(window.innerWidth - 115, rect.left + rect.width * xRatio));
+      const rightMargin = window.innerWidth < 640 ? 96 : 115;
+      const x = Math.max(16, Math.min(window.innerWidth - rightMargin, rect.left + rect.width * xRatio));
       const y = Math.max(20, Math.min(window.innerHeight - 48, rect.top + rect.height * yRatio));
       const now = Date.now();
 
@@ -128,8 +129,11 @@ export function CanvasDirectorProvider({ children }: { children: ReactNode }) {
         window.clearTimeout(idleTimers.current[cursorId]);
       }
       idleTimers.current[cursorId] = window.setTimeout(() => {
-        const keepRoaming = ['nishant', 'design', 'type', 'visual', 'motion'].includes(cursorId);
-        if (!keepRoaming) {
+        const isMobile = window.innerWidth < 640;
+        const keepList = isMobile
+          ? ['nishant', 'design']
+          : ['nishant', 'design', 'type', 'visual', 'motion'];
+        if (!keepList.includes(cursorId)) {
           setCursorMap((prev) => ({
             ...prev,
             [cursorId]: { ...prev[cursorId], active: false },
@@ -235,7 +239,7 @@ export function CanvasDirectorProvider({ children }: { children: ReactNode }) {
                     {/* Collaborator Badge */}
                     <div
                       style={{ backgroundColor: profile.color }}
-                      className="ml-3.5 -mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wide text-white shadow-lg"
+                      className="ml-3 -mt-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[8px] font-bold tracking-wide text-white shadow-lg sm:ml-3.5 sm:px-2 sm:text-[9px]"
                     >
                       <span>{profile.name}</span>
                     </div>
