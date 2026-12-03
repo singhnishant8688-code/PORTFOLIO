@@ -93,7 +93,6 @@ export function CanvasDirectorProvider({ children }: { children: ReactNode }) {
   const [buildEpoch, setBuildEpoch] = useState(0);
   const [cursorsEnabled, setCursorsEnabled] = useState(true);
   const [cursorMap, setCursorMap] = useState<CursorStateMap>(initialCursorMap);
-  const idleTimers = useRef<Record<string, number>>({});
 
   const moveCursorToElement = useCallback(
     (
@@ -123,50 +122,69 @@ export function CanvasDirectorProvider({ children }: { children: ReactNode }) {
           [cursorId]: { ...prev[cursorId], clicking: false },
         }));
       }, 240);
-
-      // Keep extra cursors around longer, only parking secondary ones after idle
-      if (idleTimers.current[cursorId]) {
-        window.clearTimeout(idleTimers.current[cursorId]);
-      }
-      idleTimers.current[cursorId] = window.setTimeout(() => {
-        const isMobile = window.innerWidth < 640;
-        const keepList = isMobile
-          ? ['nishant', 'design']
-          : ['nishant', 'design', 'type', 'visual', 'motion'];
-        if (!keepList.includes(cursorId)) {
-          setCursorMap((prev) => ({
-            ...prev,
-            [cursorId]: { ...prev[cursorId], active: false },
-          }));
-        }
-      }, 4200);
     },
     [cursorsEnabled]
   );
 
-  // Ambient live collaboration drift for active cursors that aren't mid-click
+  // After building text & images, keep cursors gliding randomly here and there across the screen
   useEffect(() => {
     if (!cursorsEnabled) return;
-    const interval = window.setInterval(() => {
-      const now = Date.now();
-      setCursorMap((prev) => {
-        const next = { ...prev };
-        ALL_CURSOR_IDS.forEach((id) => {
-          const c = next[id];
-          if (c.active && now - c.lastMovedAt > 1400) {
-            const dx = (Math.random() - 0.5) * 70;
-            const dy = (Math.random() - 0.5) * 52;
-            next[id] = {
-              ...c,
-              x: Math.max(24, Math.min(window.innerWidth - 120, c.x + dx)),
-              y: Math.max(68, Math.min(window.innerHeight - 60, c.y + dy)),
-            };
+
+    const timeouts: number[] = [];
+
+    const scheduleWander = (id: CursorProfile['id'], initialDelay: number) => {
+      const tick = () => {
+        const now = Date.now();
+        const isMobile = window.innerWidth < 640;
+        const roamIds = isMobile ? ALL_CURSOR_IDS.slice(0, 4) : ALL_CURSOR_IDS;
+        const rightMargin = isMobile ? 96 : 120;
+
+        setCursorMap((prev) => {
+          const c = prev[id];
+          const shouldRoam = roamIds.includes(id);
+
+          // Wait briefly if the cursor just placed an element
+          if (!c.active || !shouldRoam || now - c.lastMovedAt < 900) {
+            return prev;
           }
+
+          // Pick a wide random target across the viewport so cursors roam freely
+          const maxW = Math.max(160, window.innerWidth - rightMargin);
+          const maxH = Math.max(220, window.innerHeight - 60);
+          const jumpFar = Math.random() > 0.35;
+          const nextX = jumpFar
+            ? 20 + Math.random() * (maxW - 20)
+            : Math.max(20, Math.min(maxW, c.x + (Math.random() - 0.5) * 260));
+          const nextY = jumpFar
+            ? 72 + Math.random() * (maxH - 72)
+            : Math.max(72, Math.min(maxH, c.y + (Math.random() - 0.5) * 220));
+
+          return {
+            ...prev,
+            [id]: {
+              ...c,
+              x: nextX,
+              y: nextY,
+            },
+          };
         });
-        return next;
-      });
-    }, 1500);
-    return () => window.clearInterval(interval);
+
+        const nextDelay = 950 + Math.random() * 1400;
+        const timerId = window.setTimeout(tick, nextDelay);
+        timeouts.push(timerId);
+      };
+
+      const startId = window.setTimeout(tick, initialDelay);
+      timeouts.push(startId);
+    };
+
+    ALL_CURSOR_IDS.forEach((id, idx) => {
+      scheduleWander(id, 1400 + idx * 240);
+    });
+
+    return () => {
+      timeouts.forEach((t) => window.clearTimeout(t));
+    };
   }, [cursorsEnabled]);
 
   const replayBuild = useCallback(() => {
